@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,7 +24,7 @@
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;overflow-x:hidden}
 .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 24px)}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -206,7 +206,7 @@ details.card[open] summary{color:var(--muted)}
 .search{display:none;position:sticky;top:0;z-index:5;margin:0 -16px 6px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:linear-gradient(var(--bg) 75%,transparent)}
 .js .search{display:flex;align-items:center}
 .search svg{position:absolute;left:30px;width:17px;height:17px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;pointer-events:none;transition:stroke .25s}
-.search input{width:100%;-webkit-appearance:none;appearance:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--text);font:15px inherit;padding:13px 70px 13px 42px;outline:none;transition:border-color .25s,box-shadow .3s,background .25s}
+.search input{width:100%;-webkit-appearance:none;appearance:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--text);font-family:inherit;font-size:16px;padding:13px 70px 13px 42px;outline:none;transition:border-color .25s,box-shadow .3s,background .25s}
 .search input::placeholder{color:var(--dim)}
 .search input:focus{border-color:rgba(212,245,90,.45);background:var(--panel2);box-shadow:0 0 0 4px rgba(212,245,90,.08)}
 .search:focus-within svg{stroke:var(--lime)}
@@ -691,6 +691,9 @@ mark{background:rgba(212,245,90,.22);color:inherit;border-radius:3px;padding:0 1
 <script>
 (function(){
   var root=document.documentElement; root.classList.add('js');
+  /* Blokada przybliżania: szczypanie i podwójne stuknięcie (iOS) */
+  ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+  document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
   var $=function(id){return document.getElementById(id)};
   var all=[].map.call(document.querySelectorAll('details.card'),function(d){
     return {id:d.id,s:d.dataset.s,c:d.dataset.c,pl:d.querySelector('summary').textContent,

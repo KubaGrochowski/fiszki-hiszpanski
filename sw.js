@@ -1,5 +1,5 @@
 // Tryb offline: przy pierwszym otwarciu zapisuje aplikację w telefonie
-var CACHE = 'fiszki-ad560b6d';
+var CACHE = 'fiszki-bc2df9ba';
 var FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
